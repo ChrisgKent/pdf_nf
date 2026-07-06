@@ -3,7 +3,7 @@ nextflow.enable.dsl=2
 
 
 log.info """\
-    P R I M E R - D I M E R - F I N D E R    
+    P R I M E R - D I M E R - F I N D E R
     =====================================
     """
     .stripIndent()
@@ -29,7 +29,7 @@ process read_bedfile {
 
     for bl in s.bedlines:
         print(bl.primername, bl.sequence, sep=",")
-    """ 
+    """
 }
 
 process find_primer_site {
@@ -86,21 +86,13 @@ process count_primer_ds {
         """
 }
 
-proce
-
-
-
-
-
-
-
 
 
 workflow {
     read_fasta_ch = channel.value(file(params.read_fasta))
     primers_ch = read_bedfile(params.bedfile_path).splitCsv()
 
-    
+
     found_primers_sites_ch = find_primer_site(read_fasta_ch, primers_ch)
     found_primer_ds_ch = find_primer_ds(read_fasta_ch, found_primers_sites_ch)
     count_primer_ds_ch = count_primer_ds(found_primer_ds_ch)

@@ -1,5 +1,6 @@
-# artic-nf
-Updated nextflow pipeline for artic
+# PrimerDimerFinder 
 
-TODO: 
-* Test nanopolish index to see what it actually does and outputs
+This tool searches read data from amplicon sequencing runs for;
+- The primer sequences appearing in the reads. 
+- Extracts the downstream -d (20) bases
+- Determine if the downstream sequence is due to a first order primer dimer
